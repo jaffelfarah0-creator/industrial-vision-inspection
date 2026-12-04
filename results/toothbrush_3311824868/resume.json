@@ -1,0 +1,17 @@
+{
+  "graine": 3311824868,
+  "categorie": "toothbrush",
+  "n_test": 42,
+  "n_calibration": 21,
+  "n_evaluation": 21,
+  "seuil_image": 0.5,
+  "seuil_pixel": 0.29872737368941304,
+  "auroc_image": 0.9111111111111112,
+  "auroc_pixel": 0.986939058303217,
+  "iou_filtre": 0.28873143624870135,
+  "iou_brut": 0.22860163067567404,
+  "dice_filtre": 0.4247145880109216,
+  "dice_brut": 0.35770409807341375,
+  "mae_surface_pct": 14.608063561171129,
+  "latence_ms": 15.903105669999604
+}
