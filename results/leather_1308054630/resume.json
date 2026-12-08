@@ -1,0 +1,17 @@
+{
+  "graine": 1308054630,
+  "categorie": "leather",
+  "n_test": 124,
+  "n_calibration": 62,
+  "n_evaluation": 62,
+  "seuil_image": 0.502682089805603,
+  "seuil_pixel": 0.43329285492117564,
+  "auroc_image": 1.0,
+  "auroc_pixel": 0.9910134997903545,
+  "iou_filtre": 0.24193435599071367,
+  "iou_brut": 0.24193435599071367,
+  "dice_filtre": 0.3594891899774072,
+  "dice_brut": 0.3594891899774072,
+  "mae_surface_pct": 1.74560546875,
+  "latence_ms": 26.597818070000017
+}
