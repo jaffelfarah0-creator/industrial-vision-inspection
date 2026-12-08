@@ -1,0 +1,17 @@
+{
+  "graine": 442563339,
+  "categorie": "metal_nut",
+  "n_test": 115,
+  "n_calibration": 57,
+  "n_evaluation": 58,
+  "seuil_image": 0.5,
+  "seuil_pixel": 0.4575600028038025,
+  "auroc_image": 1.0,
+  "auroc_pixel": 0.9879521946004985,
+  "iou_filtre": 0.5119385406540399,
+  "iou_brut": 0.5142248003301213,
+  "dice_filtre": 0.6473045852835687,
+  "dice_brut": 0.6582123616019465,
+  "mae_surface_pct": 6.418349949574352,
+  "latence_ms": 25.971467850000067
+}
