@@ -156,5 +156,57 @@ def main():
     v4.image(contours_rgb, caption="Vert=Objet | Rouge=Prédit | Bleu=GT", use_container_width=True)
 
 
+# --- Bloc Sprint 3 : Post-traitement morphologique & Comparaison Modèles ---
+    _sprint3 = data.get("sprint3", {}) if isinstance(data, dict) else {}
+    _pc = _sprint3.get("patchcore") or {}
+    _m2 = _sprint3.get("comparatif") or {}
+
+    if _pc or _m2:
+        st.markdown("---")
+        st.subheader(f"Sprint 3 — Quantification & Comparaison ({str(data.get('categorie', '-')).upper()})")
+
+        _lignes_s3 = []
+        for _label_src, _d in [
+            ("PatchCore (Référence)", _pc),
+            (f"{_m2.get('modele', 'Modèle 2')} (Comparatif)", _m2),
+        ]:
+            if not _d:
+                continue
+            _lat = _d.get("latence_ms")
+            _fps_txt = f"{1000.0 / _lat:.1f} FPS" if isinstance(_lat, (int, float)) and _lat > 0 else "—"
+            _lat_txt = f"{_lat:.1f} ms ({_fps_txt})" if isinstance(_lat, (int, float)) else "—"
+            _mae_av = _d.get("mae_avant")
+            _mae_ap = _d.get("mae_apres")
+            _lignes_s3.append({
+                "Modèle": _label_src,
+                "AUROC Img": f"{_d['auroc_image']:.4f}" if isinstance(_d.get("auroc_image"), (int, float)) else "—",
+                "AUROC Pix": f"{_d['auroc_pixel']:.4f}" if isinstance(_d.get("auroc_pixel"), (int, float)) else "—",
+                "IoU (Av / Ap)": (
+                    f"{_d['iou_avant']:.4f} / {_d['iou_apres']:.4f}"
+                    if isinstance(_d.get("iou_avant"), (int, float)) and isinstance(_d.get("iou_apres"), (int, float))
+                    else "—"
+                ),
+                "Dice (Av / Ap)": (
+                    f"{_d['dice_avant']:.4f} / {_d['dice_apres']:.4f}"
+                    if isinstance(_d.get("dice_avant"), (int, float)) and isinstance(_d.get("dice_apres"), (int, float))
+                    else "—"
+                ),
+                "MAE Surface (Av / Ap)": (
+                    f"{_mae_av:.2f}% / {_mae_ap:.2f}%"
+                    if isinstance(_mae_av, (int, float)) and isinstance(_mae_ap, (int, float))
+                    else "—"
+                ),
+                "Latence": _lat_txt,
+            })
+
+        if _lignes_s3:
+            st.dataframe(_lignes_s3, use_container_width=True, hide_index=True)
+
+        _params_aff = _m2.get("params_post") or _pc.get("params_post")
+        if _params_aff:
+            st.caption(f"Paramètres morphologiques calibrés (sur split `calib`) : `{_params_aff}`")
+
+
+
 if __name__ == "__main__":
     main()
