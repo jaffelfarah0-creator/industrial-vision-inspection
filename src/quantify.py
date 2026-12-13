@@ -1,3 +1,4 @@
+# %% CELLULE 16
 """Post-traitement morphologique et quantification de surface défectueuse."""
 import cv2
 import numpy as np
