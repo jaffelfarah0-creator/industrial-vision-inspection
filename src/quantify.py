@@ -29,7 +29,7 @@ def post_traiter_masque(
         pred_f = cv2.morphologyEx(pred_f, cv2.MORPH_CLOSE, k_close)
 
     # Re-contraindre à l'objet après fermeture morphologique
-    pred_f = pred_f & cv2.dilate(obj, k_bord)
+    pred_f = pred_f & obj
 
     # Suppression des composantes connexes trop petites par rapport à la surface de l'objet
     n_obj = float(obj.sum())
@@ -52,7 +52,7 @@ def quantifier_surface(pred_f, gt, obj):
     iou_p, dice_p = iou_dice(pred_f, gt)
     n_obj = float(obj.sum())
     gt_obj = (gt.astype(bool) & obj.astype(bool))
-    pct_pred = float(100.0 * pred_f.sum() / n_obj) if n_obj > 0 else 0.0
+    pct_pred = float(100.0 * (pred_f.astype(bool) & obj.astype(bool)).sum() / n_obj) if n_obj > 0 else 0.0
     pct_gt = float(100.0 * gt_obj.sum() / n_obj) if n_obj > 0 else 0.0
     return dict(
         iou_post=iou_p,
@@ -75,6 +75,8 @@ def calibrer_post_traitement(calib_records, seuil_pix, grille_params=None):
         ]
 
     defectueux = [r for r in calib_records if r["label"] == 1]
+    if seuil_pix is None or not np.isfinite(seuil_pix):
+        raise ValueError("Le seuil pixel doit être un nombre fini.")
     if not defectueux:
         return grille_params[0], 0.0
 
