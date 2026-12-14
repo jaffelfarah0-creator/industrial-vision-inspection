@@ -3,3 +3,12 @@ results/
 *.pth
 __pycache__/
 *.pyc
+*.py[cod]
+.ipynb_checkpoints/
+models/
+outputs/
+*.onnx
+*.sqlite
+*.db
+*.log
+.env

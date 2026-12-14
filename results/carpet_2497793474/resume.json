@@ -1,0 +1,17 @@
+{
+  "graine": 2497793474,
+  "categorie": "carpet",
+  "n_test": 117,
+  "n_calibration": 58,
+  "n_evaluation": 59,
+  "seuil_image": 0.5493564605712891,
+  "seuil_pixel": 0.43638637912578876,
+  "auroc_image": 0.9936507936507937,
+  "auroc_pixel": 0.9907002350824209,
+  "iou_filtre": 0.39936475698452234,
+  "iou_brut": 0.39936475698452234,
+  "dice_filtre": 0.5222916471244935,
+  "dice_brut": 0.5222916471244935,
+  "mae_surface_pct": 2.2877332899305554,
+  "latence_ms": 836.0705982599939
+}

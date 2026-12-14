@@ -1,0 +1,6 @@
+surface_pct:
+  conforme_max: 0.10
+  mineur_max: 1.00
+anomaly_score:
+  conforme_max: 0.35
+  mineur_max: 0.70
