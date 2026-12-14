@@ -1,0 +1,17 @@
+{
+  "graine": 205195577,
+  "categorie": "hazelnut",
+  "n_test": 110,
+  "n_calibration": 55,
+  "n_evaluation": 55,
+  "seuil_image": 0.5,
+  "seuil_pixel": 0.5015206030607222,
+  "auroc_image": 1.0,
+  "auroc_pixel": 0.9892971200999378,
+  "iou_filtre": 0.3343229483841201,
+  "iou_brut": 0.3502179679577112,
+  "dice_filtre": 0.48080640354420906,
+  "dice_brut": 0.49446342608464044,
+  "mae_surface_pct": 8.960358288493808,
+  "latence_ms": 38.85595987999977
+}
