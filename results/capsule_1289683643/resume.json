@@ -1,0 +1,17 @@
+{
+  "graine": 1289683643,
+  "categorie": "capsule",
+  "n_test": 132,
+  "n_calibration": 66,
+  "n_evaluation": 66,
+  "seuil_image": 0.5049444437026978,
+  "seuil_pixel": 0.4482488696834982,
+  "auroc_image": 0.9933884297520661,
+  "auroc_pixel": 0.9908583645514804,
+  "iou_filtre": 0.257876880224871,
+  "iou_brut": 0.24308245860433306,
+  "dice_filtre": 0.3683981730677251,
+  "dice_brut": 0.35136260863259333,
+  "mae_surface_pct": 5.703172659139494,
+  "latence_ms": 27.091348260000814
+}
