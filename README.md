@@ -60,9 +60,8 @@ PatchCore utilise un backbone préentraîné ; la contribution du projet porte d
 - [x] **Sprint 1 (en cours de finalisation)** : corrections méthodologiques déjà codées dans le notebook (segmentation objet Otsu + alignement `Resize`/`CenterCrop` + gestion des textures/trous, split stratifié calibration/évaluation sans fuite de seuils, métriques IoU/Dice bruts vs filtrés, latence forward propre) — *synchronisation des modules `src/` via `pousser()`*
 - [x] **Sprint 2 — Visualisation Streamlit (prochaine étape)** : développement du tableau de bord interactif Streamlit sur un seul écran lisible, sans valeurs codées en dur, alimenté par les sorties exportées (`resume.json`, images alignées, heatmaps, masques filtrés vs GT, score d'anomalie et % de surface défectueuse)
 - [x] **Sprint 3 — Approfondissement & post-traitement** : raffinement du post-traitement des masques, comparaison PatchCore / PaDiM / STFPM et étude d'ablation
-- [ ] **Sprint 4 — Industrialisation & inspection** : module d'inspection, journalisation SQLite, règles de décision YAML, export ONNX/OpenVINO et API FastAPI
-- [ ] **Sprint 5 — Généralisation & monitoring** : exécution cyclique sur d'autres catégories MVTec AD et suivi/monitoring de dérive
-- [ ] **Sprint 6 — Finalisation GitHub, Rapport & Démo** : organisation complète du dépôt GitHub (`src/`, `app/` Streamlit, `README.md`, `requirements.txt`), rédaction du rapport académique final et préparation de la démo live
+- [x] **Sprint 4 — Industrialisation & inspection** : module d'inspection, journalisation SQLite, règles de décision YAML, export ONNX/OpenVINO et API FastAPI / Généralisation & monitoring** : exécution cyclique sur d'autres catégories MVTec AD et suivi/monitoring de dérive / Finalisation GitHub, Rapport & Démo** : organisation complète du dépôt GitHub (`src/`, `app/` Streamlit, `README.md`, `requirements.txt`), rédaction du rapport académique final et préparation de la démo live
+
 ## 8. Résultats préliminaires
 
 Obtenus sur `metal_nut` avec le prototype initial, **avant** correction de la fuite de seuil : ils sont donc optimistes et seront remplacés par les résultats du protocole corrigé (voir `results/`).
